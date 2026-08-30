@@ -50,3 +50,33 @@ bright_cyan = "#a9edd9"
 # Lilac -> mauve gradient window borders.
 hyprland_active_border = "rgb(9587ff) rgb(bcb1f1) 270deg"
 hyprland_inactive_border = "rgba(302f42aa)"
+
+# Legacy ANSI aliases. Omarchy resolves these itself (omarchy-theme-color maps
+# color1 -> red and so on), but third-party consumers scan colors.toml as plain
+# text and find nothing when only semantic names are present. thpm's
+# theme-env.sh is one: its extract_color() greps for the literal key, so every
+# hook that sources it (Discord, Spotify, GTK, fzf, Zed, VSCode, cava, ...)
+# gets an empty string and emits broken config. Spelling them out costs
+# nothing and keeps those hooks working. Values are exactly what Omarchy
+# derives, so the two forms can never disagree.
+color0 = "#252433"
+color1 = "#eca099"
+color2 = "#c3e5a1"
+color3 = "#f3e1ac"
+color4 = "#afd9ec"
+color5 = "#bcb1f1"
+color6 = "#a9edd9"
+color7 = "#d9d9e3"
+color8 = "#5c5a7d"
+color9 = "#f3aabc"
+color10 = "#d1e796"
+color11 = "#f0bba2"
+color12 = "#73bee9"
+color13 = "#edc1ea"
+color14 = "#a9edd9"
+color15 = "#eceaf5"
+
+# Same reason: Omarchy derives `cursor` from bright_foreground, but a plain-text
+# reader finds no such key. Kept equal to bright_foreground so the derived and
+# literal forms cannot disagree.
+cursor = "#eceaf5"
