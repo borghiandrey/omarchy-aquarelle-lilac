@@ -98,10 +98,10 @@ present, which silently empties the colors for every hook that sources it.
 | Role | Hex |
 |------|-----|
 | Background | `#252433` |
-| Foreground | `#d9d8e4` |
+| Foreground | `#d9d9e3` |
 | Accent (lilac) | `#9587ff` |
 | Selection (UI) | `#302f42` |
-| Selection (text) | `#bcb1f1` on `#252433` |
+| Selection (text) | `#252433` on `#bcb1f1` |
 | Muted | `#5c5a7d` |
 
 Background, foreground and their shades are taken verbatim from the upstream

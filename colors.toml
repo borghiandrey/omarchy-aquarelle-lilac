@@ -13,7 +13,8 @@ muted = "#5c5a7d"
 selection = "#302f42"
 
 # Text selection: light pastel lavender with dark text, for contrast that
-# dark-on-dark selection did not give.
+# dark-on-dark selection did not give. Equal to `magenta` and `background`, so
+# a tmux style of "bg=magenta,fg=black" lands on the same pair.
 selection_background = "#bcb1f1"
 selection_foreground = "#252433"
 
