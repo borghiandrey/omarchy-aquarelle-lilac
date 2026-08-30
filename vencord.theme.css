@@ -1,0 +1,59 @@
+/**
+* @name Aquarelle Lilac
+* @author Andrey Borghi
+* @version 1.0.0
+* @description Bearded Theme Aquarelle Lilac for Discord, matching the Omarchy theme.
+* @source https://github.com/borghiandrey/omarchy-aquarelle-lilac
+**/
+
+@import url("https://imbypass.github.io/base16-discord/omarchy-discord.theme.css");
+
+/* The parent sheet reads --color00, --color05, --color07 and --color08..15,
+ * and derives --base01..04, 06 and 07 from color00/color05 with color-mix.
+ * Those derivations land badly on this palette -- --base04 drives
+ * --channel-icon and --header-primary, and mixing 30% white into #252433
+ * leaves them almost invisible against the background -- so the surface and
+ * foreground steps are pinned explicitly below. */
+
+:root {
+    /* Backgrounds, darkest first: server rail and channel list sit on
+     * dark_background, the chat area on the theme background proper, and
+     * popups, code blocks and inputs on lighter_background. */
+    --color00: #201f2c;
+    --color01: #252433;
+    --color02: #302f42;
+
+    --color03: #5c5a7d;
+    --color04: #bcbbce;
+
+    /* --color05 is --text-brand and the source of the code-block foregrounds;
+     * --color07 is --text-default and --interactive-normal, which is what
+     * colors the channel and toolbar icons. */
+    --color05: #d9d9e3;
+    --color06: #eceaf5;
+    --color07: #d9d9e3;
+
+    --color08: #eca099;
+    --color09: #f0bba2;
+    --color10: #f3e1ac;
+    --color11: #c3e5a1;
+    --color12: #a9edd9;
+
+    /* base0D is Discord's brand accent: filled buttons, checkboxes, links.
+     * The theme accent belongs here, at the cost of ANSI blue in code blocks
+     * rendering lilac. */
+    --color13: #9587ff;
+
+    --color14: #bcb1f1;
+
+    /* base0F is --text-normal and --text-primary, i.e. message body text, so
+     * it takes the foreground rather than the base16 convention of brown. */
+    --color15: #d9d9e3;
+}
+
+:root {
+    --base01: #252433;
+    --base02: #302f42;
+    --base03: #5c5a7d;
+    --base04: #bcbbce;
+}

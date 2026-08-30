@@ -35,6 +35,7 @@ backgrounds/    wallpapers, cycled with `omarchy theme bg next`
 icons.theme     GTK icon theme name
 preview.png     card shown in the theme switcher
 extras/nvim/    optional Neovim drop-in (see below)
+vencord.theme.css   Discord / Vesktop, applied by the thpm theme hook
 ```
 
 Omarchy 4 generates every app config from `colors.toml` at theme-set time —
@@ -68,6 +69,22 @@ theme's `neovim.lua` at startup. Copying it in by hand is the supported path.
 Note that the drop-in pins the flavor and reasserts it after LazyVim applies
 Omarchy's choice, so Neovim keeps these colors even after you switch Omarchy to
 another theme. Delete the file to go back to the generated colorscheme.
+
+## Discord
+
+`vencord.theme.css` is picked up by [thpm](https://github.com/imbypass/omarchy-theme-hook)'s
+`theme-set.d/10-discord.sh` hook, which copies it into Vencord, Vesktop,
+Equicord and their Flatpak equivalents. It extends
+[base16-discord](https://github.com/imbypass/base16-Discord), pinning the
+surface and foreground steps explicitly rather than letting the parent sheet
+derive them from the background — the derived values leave channel icons and
+headers nearly invisible on a base this dark. Restart Discord after switching
+themes. If you don't use the hook, the file is inert.
+
+Note that the palette also spells out the legacy `color0`..`color15` ANSI
+aliases. Omarchy resolves those itself, but thpm's `theme-env.sh` scans
+`colors.toml` as plain text and finds nothing when only semantic names are
+present, which silently empties the colors for every hook that sources it.
 
 ## Backgrounds
 
