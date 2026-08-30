@@ -17,12 +17,16 @@ selection = "#302f42"
 selection_background = "#bcb1f1"
 selection_foreground = "#252433"
 
+# Straight from the upstream Bearded "aquarelle-lilac" palette:
+# uibackground / uibackgroundalt / border / primaryalt.
 background = "#252433"
 dark_background = "#201f2c"
-darker_background = "#1a1924"
+darker_background = "#181721"
 lighter_background = "#302f42"
 
-foreground = "#d9d8e4"
+# Bearded ui.default / ui.defaultMain / ui.defaultalt. Bearded has no tone
+# above `default`, so bright_foreground is ours, for ANSI 15 and the cursor.
+foreground = "#d9d9e3"
 light_foreground = "#bcbbce"
 dark_foreground = "#5c5a7d"
 bright_foreground = "#eceaf5"

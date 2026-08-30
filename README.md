@@ -34,6 +34,7 @@ colors.toml     the whole palette
 backgrounds/    wallpapers, cycled with `omarchy theme bg next`
 icons.theme     GTK icon theme name
 preview.png     card shown in the theme switcher
+extras/nvim/    optional Neovim drop-in (see below)
 ```
 
 Omarchy 4 generates every app config from `colors.toml` at theme-set time —
@@ -45,6 +46,28 @@ colors. The theme therefore ships no per-app config files of its own; the old
 (A theme installed from a git repo is not allowed to ship `*.lua`, a terminal
 config, or `vscode.json` — those run code — so shipping them would only get
 them dropped with a warning.)
+
+## Neovim
+
+Out of the box you get Omarchy's generated colorscheme: `colors.toml` feeds
+[aether.nvim](https://github.com/bjarneo/aether.nvim) through
+`~/.config/nvim/lua/plugins/theme.lua`. The palette is exactly this theme's, but
+aether derives its own highlight groups, so syntax highlighting is close to
+Bearded rather than identical to it.
+
+For a pixel-exact match, copy the drop-in that pins the real Bearded colorscheme:
+
+```bash
+cp extras/nvim/bearded.lua ~/.config/nvim/lua/plugins/bearded.lua
+```
+
+This can't be shipped as part of the theme itself: `omarchy-theme-set` drops
+every `*.lua` from a theme installed from a git repo, since Neovim loads a
+theme's `neovim.lua` at startup. Copying it in by hand is the supported path.
+
+Note that the drop-in pins the flavor and reasserts it after LazyVim applies
+Omarchy's choice, so Neovim keeps these colors even after you switch Omarchy to
+another theme. Delete the file to go back to the generated colorscheme.
 
 ## Backgrounds
 
@@ -63,6 +86,11 @@ them dropped with a warning.)
 | Selection (UI) | `#302f42` |
 | Selection (text) | `#bcb1f1` on `#252433` |
 | Muted | `#5c5a7d` |
+
+Background, foreground and their shades are taken verbatim from the upstream
+Bearded `aquarelle-lilac` palette (`ui.uibackground`, `ui.uibackgroundalt`,
+`ui.border`, `ui.primaryalt`, `ui.default`, `ui.defaultMain`, `ui.defaultalt`),
+so Neovim and the rest of the desktop agree.
 
 Accents (from the shared Aquarelle palette): red `#eca099`, green `#c3e5a1`,
 yellow `#f3e1ac`, blue `#afd9ec`, purple `#bcb1f1`, turquoise `#a9edd9`,
