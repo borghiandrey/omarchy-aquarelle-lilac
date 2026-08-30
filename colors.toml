@@ -1,0 +1,48 @@
+# Bearded Theme — Aquarelle Lilac
+# Omarchy 4 (Quattro) palette. Every app config (terminals, Neovim, Btop,
+# Waybar, Mako, Hyprlock, Walker, SwayOSD, Chromium, VSCode) is generated from
+# these values by omarchy-theme-set-templates.
+
+mode = "dark"
+
+accent = "#9587ff"
+muted = "#5c5a7d"
+
+# UI selection (btop rows, meters). Kept dark so accent-colored text on top
+# stays legible.
+selection = "#302f42"
+
+# Text selection: light pastel lavender with dark text, for contrast that
+# dark-on-dark selection did not give.
+selection_background = "#bcb1f1"
+selection_foreground = "#252433"
+
+background = "#252433"
+dark_background = "#201f2c"
+darker_background = "#1a1924"
+lighter_background = "#302f42"
+
+foreground = "#d9d8e4"
+light_foreground = "#bcbbce"
+dark_foreground = "#5c5a7d"
+bright_foreground = "#eceaf5"
+
+red = "#eca099"
+green = "#c3e5a1"
+yellow = "#f3e1ac"
+orange = "#f0bba2"
+blue = "#afd9ec"
+magenta = "#bcb1f1"
+cyan = "#a9edd9"
+brown = "#785d51"
+
+bright_red = "#f3aabc"
+bright_green = "#d1e796"
+bright_yellow = "#f0bba2"
+bright_blue = "#73bee9"
+bright_magenta = "#edc1ea"
+bright_cyan = "#a9edd9"
+
+# Lilac -> mauve gradient window borders.
+hyprland_active_border = "rgb(9587ff) rgb(bcb1f1) 270deg"
+hyprland_inactive_border = "rgba(302f42aa)"
